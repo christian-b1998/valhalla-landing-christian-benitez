@@ -8,8 +8,8 @@ Prueba Técnica Frontend · Coder Junior
 
 ## Enlaces
 
-- **Repositorio:** [COMPLETAR]
-- **Sitio publicado (GitHub Pages):** [COMPLETAR]
+- **Repositorio:** https://github.com/christian-b1998/valhalla-landing-christian-benitez
+- **Sitio publicado (GitHub Pages):** https://christian-b1998.github.io/valhalla-landing-christian-benitez/
 
 ## Descripción
 
