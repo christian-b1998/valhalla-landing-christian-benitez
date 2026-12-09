@@ -1,0 +1,588 @@
+/* ========== 1. TOKENS DEL SISTEMA DE DISEÑO ========== */
+:root {
+    --color-bg: #0D121C;
+    --color-surface: #1C2333;
+    --color-footer: #1E293B;
+    --color-accent: #D6F98A;
+    --color-text: #FFFFFF;
+    --color-muted: #8A93A6;
+    --color-on-accent: #0D121C;
+    --color-error: #FF6B6B;
+    --color-line: color-mix(in srgb, var(--color-muted) 30%, transparent);
+    --radius-pill: 999px;
+    --radius-card: 24px;
+    --font-main: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --page-max-width: 1120px;
+    --page-gutter: 1.25rem;
+}
+
+/* ========== 2. BASE ========== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    background-image: radial-gradient(ellipse 70% 520px at 50% 0%,
+            color-mix(in srgb, var(--color-accent) 18%, transparent),
+            transparent 70%);
+    background-repeat: no-repeat;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+blockquote {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible,
+summary:focus-visible,
+.testimonial-track:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Márgenes laterales: mínimo 1.25rem, y centra el contenido a 1120px */
+.site-header,
+main > section,
+.site-footer {
+    padding-inline: max(var(--page-gutter), calc((100% - var(--page-max-width)) / 2));
+}
+
+main > section {
+    padding-block: 3.5rem;
+}
+
+/* ========== 3. COMPONENTES REUTILIZABLES ========== */
+.section-tag {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-pill);
+}
+
+.section-title {
+    margin-block: 0.75rem 1rem;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.section-text {
+    color: var(--color-muted);
+}
+
+.button-link,
+.subscribe-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border: 0;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.button-link:hover,
+.subscribe-button:hover {
+    filter: brightness(1.1);
+}
+
+.button-link {
+    margin-top: 1.5rem;
+}
+
+.subscribe-form {
+    display: flex;
+    width: 100%;
+    max-width: 28rem;
+    padding: 0.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+}
+
+.subscribe-form:focus-within {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.subscribe-form:has(.subscribe-input:not(:placeholder-shown):invalid) {
+    border-color: var(--color-error);
+}
+
+.subscribe-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    color: var(--color-text);
+    background: transparent;
+    border: 0;
+}
+
+.subscribe-input:focus {
+    outline: none;
+}
+
+.subscribe-input::placeholder {
+    color: var(--color-muted);
+}
+
+.subscribe-input:not(:placeholder-shown):invalid {
+    color: var(--color-error);
+}
+
+.subscribe-button {
+    padding-inline: 1.25rem;
+    white-space: nowrap;
+}
+
+/* ========== 4. ENCABEZADO Y MENÚ (MÓVIL PRIMERO) ========== */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.25rem;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.main-nav {
+    position: relative;
+}
+
+.menu-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.menu-button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+}
+
+.menu-toggle:focus-visible + .menu-button {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.nav-list {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 12rem;
+    padding: 1.25rem;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+}
+
+.menu-toggle:checked ~ .nav-list {
+    display: flex;
+}
+
+.nav-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-accent);
+}
+
+/* ========== 5. HERO ========== */
+.hero {
+    text-align: center;
+    padding-block: 4rem 5rem;
+}
+
+.hero-title {
+    max-width: 22ch;
+    margin-inline: auto;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.hero-title-accent {
+    color: var(--color-accent);
+}
+
+.hero-text {
+    max-width: 40rem;
+    margin: 1.5rem auto 2rem;
+    color: var(--color-muted);
+}
+
+.hero .subscribe-form {
+    margin-inline: auto;
+}
+
+/* ========== 6. NOSOTROS ========== */
+.about,
+.services,
+.faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+}
+
+.about-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+}
+
+/* ========== 7. CÓMO FUNCIONA ========== */
+.service-list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.service-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    align-items: center;
+}
+
+.service-icon {
+    grid-row: span 2;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+}
+
+.service-icon img {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.service-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.service-text {
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+}
+
+/* ========== 8. PREGUNTAS FRECUENTES Y BOLETÍN ========== */
+.faq-item {
+    border-bottom: 1px solid var(--color-line);
+}
+
+.faq-item:first-child {
+    border-top: 1px solid var(--color-line);
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s ease;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question:hover {
+    color: var(--color-accent);
+}
+
+.faq-question::after {
+    content: "+";
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border-radius: 50%;
+}
+
+.faq-item[open] .faq-question::after {
+    content: "−";
+}
+
+.faq-answer {
+    padding-bottom: 1.25rem;
+    color: var(--color-muted);
+}
+
+.newsletter-title {
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.newsletter .subscribe-form {
+    margin-top: 1.5rem;
+}
+
+/* ========== 9. TESTIMONIOS Y CARRUSEL SIN JAVASCRIPT ========== */
+.testimonials-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.carousel-dot {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: var(--color-surface);
+    border-radius: 50%;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-dot:hover,
+.carousel-dot:focus-visible {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+}
+
+.testimonial-track {
+    display: flex;
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-muted) transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .testimonial-track {
+        scroll-behavior: smooth;
+    }
+}
+
+.testimonial-card {
+    flex: 0 0 min(85%, 24rem);
+    scroll-snap-align: start;
+    scroll-margin-block: 10rem;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+}
+
+.testimonial-card:target,
+.testimonial-track:not(:has(:target)) .testimonial-card:first-child {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+}
+
+.testimonial-author {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    align-items: center;
+}
+
+.testimonial-avatar {
+    grid-row: span 2;
+    width: 3rem;
+    height: 3rem;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.testimonial-name {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.testimonial-role {
+    font-size: 0.875rem;
+    opacity: 0.75;
+}
+
+.testimonial-quote {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+}
+
+/* ========== 10. PIE DE PÁGINA ========== */
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-block: 2rem;
+    background-color: var(--color-footer);
+}
+
+.footer-copy {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.footer-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+}
+
+.footer-link {
+    color: var(--color-muted);
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--color-text);
+}
+
+/* ========== 11. ESCRITORIO (BREAKPOINT 768px) ========== */
+@media (min-width: 768px) {
+    .menu-toggle,
+    .menu-button {
+        display: none;
+    }
+
+    .nav-list {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        gap: 2rem;
+        min-width: 0;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+    }
+
+    main > section {
+        padding-block: 5rem;
+    }
+
+    .hero {
+        padding-block: 6rem 7rem;
+    }
+
+    .hero-text {
+        font-size: 1.0625rem;
+    }
+
+    .about,
+    .services,
+    .faq {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .services {
+        align-items: start;
+    }
+
+    .testimonial-card {
+        flex-basis: 24rem;
+    }
+
+    .site-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
